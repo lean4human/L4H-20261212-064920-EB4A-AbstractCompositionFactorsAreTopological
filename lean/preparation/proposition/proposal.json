@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every profinite group $G$",
+      "id": "profinite-domain",
+      "lean_fragment": "∀ (G : Type u) [Group G] [TopologicalSpace G] [ContinuousMul G]\n    [ContinuousInv G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite simple group $S$ is an abstract composition factor of $G$ if it occurs up to isomorphism in a composition series of some finite abstract quotient of $G$.",
+      "id": "abstract-factor",
+      "lean_fragment": "Nontrivial S ∧\n        (∀ N : Subgroup S, N.Normal → N = ⊥ ∨ N = ⊤) ∧\n        ∃ (Q : Type) (groupQ : Group Q) (_ : Finite Q),\n          letI : Group Q := groupQ\n          ∃ f : G →* Q,\n            Function.Surjective f ∧ acceptKernel f.ker ∧\n            ∃ (n : ℕ) (H : ℕ → Subgroup Q),\n              H 0 = ⊤ ∧\n              (∀ i : ℕ, i < n →\n                H (i + 1) ≤ H i ∧ ((H (i + 1)).subgroupOf (H i)).Normal) ∧\n              ∃ q : (H n) →* S, Function.Surjective q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is a topological composition factor if it occurs up to isomorphism in a composition series of some continuous finite quotient of $G$, with the quotient given the discrete topology.",
+      "id": "topological-factor",
+      "lean_fragment": "hasFactor S (fun N => IsOpen (N : Set G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every profinite group $G$, does every abstract composition factor of $G$ occur as a topological composition factor of $G$?",
+      "id": "factor-inclusion",
+      "lean_fragment": "∀ (S : Type) [Group S] [Finite S],\n      hasFactor S (fun _ => True) → hasFactor S (fun N => IsOpen (N : Set G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\widehat G$ for the profinite completion of the underlying abstract group of $G$, taken over all normal subgroups of finite index.",
+      "id": "abstract-completion",
+      "lean_fragment": "hasFactor S (fun _ => True)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every profinite group $G$, do $G$ and $\\widehat G$ have the same set of isomorphism types of topological composition factors?",
+      "id": "starred-equivalence",
+      "lean_fragment": "∀ (S : Type) [Group S] [Finite S],\n      hasFactor S (fun _ => True) → hasFactor S (fun N => IsOpen (N : Set G))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb17958e04cc97ae59c2ff4690616cab674cb1f7",
+  "reading": {
+    "en": {
+      "contribution": "The proposition says that every simple factor type seen in a finite abstract quotient already occurs in some continuous finite quotient. Equivalently, completing the underlying abstract group preserves the set of topological composition factor types.",
+      "credit": "Tamar Bar-On and Nikolay Nikolov pose both formulations in Section Three, page ten of the first preprint. Their Proposition Four identifies topological factor types through continuous finite quotients. Their Proposition Twenty-Seven shows that each abstract factor is a section of some topological factor.",
+      "motivation": "A profinite group can have discontinuous surjections to finite groups. The authors ask whether such quotients can introduce simple composition factor types absent from every continuous finite quotient.",
+      "statement": "For every profinite group $G$, does every abstract composition factor of $G$ occur as a topological composition factor of $G$? Equivalently, for every profinite group $G$, do $G$ and $\\widehat G$ have the same set of isomorphism types of topological composition factors?",
+      "title": "Abstract and topological composition factors of profinite groups"
+    },
+    "zh": {
+      "contribution": "命题断言，每种在有限抽象商群中出现的单群合成因子类型，也在某个连续有限商群中出现。等价地，底层抽象群的拟有限完备化保留拓扑合成因子的同构类型集合。",
+      "credit": "Tamar Bar-On 与 Nikolay Nikolov 在预印本第一版第三节第十页提出两种等价表述。命题四用连续有限商群刻画拓扑合成因子类型。命题二十七证明每个抽象合成因子是某个拓扑合成因子的截面。",
+      "motivation": "拟有限群可能存在到有限群的不连续满同态。作者问这种商群是否会出现从未在连续有限商群中出现的单群合成因子类型。",
+      "statement": "对任意拟有限群 $G$，$G$ 的每个抽象合成因子是否也是 $G$ 的拓扑合成因子？等价地，对任意拟有限群 $G$，$G$ 与 $\\widehat G$ 的拓扑合成因子同构类型集合是否相同？",
+      "title": "拟有限群的抽象合成因子与拓扑合成因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-064920-EB4A-AbstractCompositionFactorsAreTopological",
+  "review_scope": {
+    "boundary_cases": "The trivial group has no finite simple factor. A chain of length zero captures a simple quotient of the entire finite witness group.",
+    "correspondence": {
+      "conclusion": "For the same group and the same finite simple type there is a continuous finite quotient with a composition factor of that type.",
+      "correspondence": "Finite subnormal chains ending in a surjection onto the simple group capture exactly composition factor occurrences. Kernel openness expresses continuity into a finite discrete quotient.",
+      "definitions": "A simple group is nontrivial and has no proper nontrivial normal subgroup. Factor occurrence is up to isomorphism in a composition series of a finite quotient.",
+      "hypotheses": "The group is compact, Hausdorff and totally disconnected with continuous group operations. An antecedent witness comes from a finite abstract quotient.",
+      "reviewer": "site-review-f30S0EScFMdc7TNnCitHM6u0IenMJjdyurWBONTEkC4",
+      "scope": "The obligation is inclusion of isomorphism types for each profinite group. Completing the underlying abstract group translates this into equality of topological factor type sets.",
+      "source_statement": "The first arXiv version, Section Three, page ten, poses Question Twenty-Five for all profinite groups and gives its starred equivalent immediately afterward."
+    },
+    "dependencies": "Mathlib supplies group homomorphisms, normal subgroups and topological structures. The first isomorphism theorem, finite series refinement and paper Proposition Four justify the correspondence.",
+    "domains": "The profinite group carrier ranges over an arbitrary universe. Finite witness and factor groups can be represented by isomorphic carriers in the base universe.",
+    "nonvacuity": "A finite cyclic group of prime order supplies an abstract factor and an open kernel witness via its identity quotient.",
+    "preparer": "site-publication-bb17958e04cc97ae59c2ff4690616cab674cb1f7",
+    "reviewer": "site-review-f30S0EScFMdc7TNnCitHM6u0IenMJjdyurWBONTEkC4",
+    "source_sha256": "75aa5fdeeacc834d836cec92bf2addb5b91a17f26db3c7018c84e5458bac49f4",
+    "target_digest": "53342dc96a5d3f7adc7d63bb5f7ec6c42b70b7d43eace351e5d54103dce11a58"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tamar Bar-On",
+      "Nikolay Nikolov"
+    ],
+    "locator": "Section Three, Question 25 and its starred formulation, page 10 of the first arXiv version",
+    "path": "README.md",
+    "prior_credit": "Bar-On and Nikolov pose both formulations. Proposition 4 identifies topological factor types through continuous finite quotients. Proposition 27 shows that each abstract factor is a section of some topological factor.",
+    "revision": "bb17958e04cc97ae59c2ff4690616cab674cb1f7",
+    "sha256": "75aa5fdeeacc834d836cec92bf2addb5b91a17f26db3c7018c84e5458bac49f4"
+  },
+  "source_digest": "75aa5fdeeacc834d836cec92bf2addb5b91a17f26db3c7018c84e5458bac49f4",
+  "sources": {
+    "README.md": {
+      "sha256": "75aa5fdeeacc834d836cec92bf2addb5b91a17f26db3c7018c84e5458bac49f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Group G] [TopologicalSpace G] [ContinuousMul G]\n    [ContinuousInv G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G],\n    let hasFactor (S : Type) [Group S] (acceptKernel : Subgroup G → Prop) : Prop :=\n      Nontrivial S ∧\n        (∀ N : Subgroup S, N.Normal → N = ⊥ ∨ N = ⊤) ∧\n        ∃ (Q : Type) (groupQ : Group Q) (_ : Finite Q),\n          letI : Group Q := groupQ\n          ∃ f : G →* Q,\n            Function.Surjective f ∧ acceptKernel f.ker ∧\n            ∃ (n : ℕ) (H : ℕ → Subgroup Q),\n              H 0 = ⊤ ∧\n              (∀ i : ℕ, i < n →\n                H (i + 1) ≤ H i ∧ ((H (i + 1)).subgroupOf (H i)).Normal) ∧\n              ∃ q : (H n) →* S, Function.Surjective q\n    ∀ (S : Type) [Group S] [Finite S],\n      hasFactor S (fun _ => True) → hasFactor S (fun N => IsOpen (N : Set G))\n",
+    "state": "preparing",
+    "target_digest": "53342dc96a5d3f7adc7d63bb5f7ec6c42b70b7d43eace351e5d54103dce11a58"
+  },
+  "target_id": "proposition"
+}

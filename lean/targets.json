@@ -24,6 +24,30 @@
           "value": "判定从连续有限商群扩大到所有有限抽象商群时，是否会出现新的有限单群合成因子类型。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial group has no finite simple factor. A chain of length zero captures a simple quotient of the entire finite witness group.",
+        "correspondence": {
+          "conclusion": "For the same group and the same finite simple type there is a continuous finite quotient with a composition factor of that type.",
+          "correspondence": "Finite subnormal chains ending in a surjection onto the simple group capture exactly composition factor occurrences. Kernel openness expresses continuity into a finite discrete quotient.",
+          "definitions": "A simple group is nontrivial and has no proper nontrivial normal subgroup. Factor occurrence is up to isomorphism in a composition series of a finite quotient.",
+          "hypotheses": "The group is compact, Hausdorff and totally disconnected with continuous group operations. An antecedent witness comes from a finite abstract quotient.",
+          "reviewer": "site-review-f30S0EScFMdc7TNnCitHM6u0IenMJjdyurWBONTEkC4",
+          "scope": "The obligation is inclusion of isomorphism types for each profinite group. Completing the underlying abstract group translates this into equality of topological factor type sets.",
+          "source_statement": "The first arXiv version, Section Three, page ten, poses Question Twenty-Five for all profinite groups and gives its starred equivalent immediately afterward."
+        },
+        "dependencies": "Mathlib supplies group homomorphisms, normal subgroups and topological structures. The first isomorphism theorem, finite series refinement and paper Proposition Four justify the correspondence.",
+        "domains": "The profinite group carrier ranges over an arbitrary universe. Finite witness and factor groups can be represented by isomorphic carriers in the base universe.",
+        "evidence": {
+          "audit_sha256": "3f5026d3331d832441203ae10b3c576b24c724ad32d06b28ef6ef27f06d21ee7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6d5ae09f44b1e4e7fd8f01dc22ffcdd9b620c998fe39315e98f37f7daabc7608"
+        },
+        "nonvacuity": "A finite cyclic group of prime order supplies an abstract factor and an open kernel witness via its identity quotient.",
+        "preparer": "site-publication-bb17958e04cc97ae59c2ff4690616cab674cb1f7",
+        "reviewer": "site-review-f30S0EScFMdc7TNnCitHM6u0IenMJjdyurWBONTEkC4",
+        "source_sha256": "75aa5fdeeacc834d836cec92bf2addb5b91a17f26db3c7018c84e5458bac49f4",
+        "target_digest": "53342dc96a5d3f7adc7d63bb5f7ec6c42b70b7d43eace351e5d54103dce11a58"
+      },
       "source": {
         "authors": [
           "Tamar Bar-On",
@@ -35,7 +59,7 @@
         "revision": "bb17958e04cc97ae59c2ff4690616cab674cb1f7",
         "sha256": "75aa5fdeeacc834d836cec92bf2addb5b91a17f26db3c7018c84e5458bac49f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "53342dc96a5d3f7adc7d63bb5f7ec6c42b70b7d43eace351e5d54103dce11a58"
     }
   }
