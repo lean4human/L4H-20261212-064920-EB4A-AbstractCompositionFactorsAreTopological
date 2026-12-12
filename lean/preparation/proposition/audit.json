@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes finite discrete groups, the trivial group, and profinite groups that are not topologically finitely generated.",
+      "clause": "profinite-domain",
+      "conclusion": "The conclusion is required separately for every admissible group structure and topology through the subsequent finite group binder.",
+      "definitions": "The group topology has continuous multiplication and inversion. Compactness, Hausdorff separation and total disconnectedness characterize a profinite group.",
+      "dependencies": "The domain uses the Mathlib group and topology typeclasses and the compact Hausdorff totally disconnected characterization of profinite groups.",
+      "hypotheses": "Question 25 starts with an arbitrary profinite group. These topological conditions and the group structure express exactly that hypothesis.",
+      "nonvacuity": "A finite cyclic group of prime order with the discrete topology is profinite and has a simple factor in its identity quotient.",
+      "quantifiers": "The outer binder ranges over all carriers at an arbitrary universe level and all group and topology instances satisfying the stated conditions.",
+      "scope_and_credit": "Tamar Bar-On and Nikolay Nikolov ask Question 25 for arbitrary profinite groups on page ten of the first preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal consecutive subgroups may be deleted. A chain of length zero permits a simple quotient of the entire witness group. The trivial witness has no simple factor.",
+      "clause": "abstract-factor",
+      "conclusion": "The kernel of the final surjection gives a simple factor isomorphic to the specified group. Refine the chain above it and continue below the kernel to obtain a composition series.",
+      "definitions": "The nontriviality predicate and the absence of proper nontrivial normal subgroups define a simple group. Finite carriers can be transported to the base universe.",
+      "dependencies": "The first isomorphism theorem realizes the simple quotient. Finite group composition series refine each normal step, and a composition series supplies a prefix in the reverse direction.",
+      "hypotheses": "The abstract branch accepts every kernel of a surjective group homomorphism to a finite group. Each step of the chain lies in and is normal in its predecessor.",
+      "nonvacuity": "An identity quotient of a finite simple group gives a chain of length zero with a surjective identity factor map.",
+      "quantifiers": "Fix a finite group representing the simple type. The finite quotient, surjection, finite chain and final factor map are existentially quantified.",
+      "scope_and_credit": "The original definition on page ten uses a finite abstract quotient of the original group and records the occurrence of a simple factor type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity quotient of a finite discrete group has an open kernel. A trivial continuous quotient supplies no nontrivial simple factor.",
+      "clause": "topological-factor",
+      "conclusion": "The quotient is continuous from the original profinite topology, and the fixed simple group occurs up to isomorphism in a composition series of that quotient.",
+      "definitions": "A group homomorphism to a finite discrete group is continuous exactly when its kernel is open, since every nonempty fiber is a translate of the kernel.",
+      "dependencies": "Translations in a topological group are homeomorphisms. Proposition Four identifies the topological factor types by finite continuous quotients.",
+      "hypotheses": "The topological branch requires openness of the quotient kernel in addition to the shared surjectivity and finite chain conditions.",
+      "nonvacuity": "For a discrete group of prime order, the identity map has open kernel and yields a witness for the topological branch.",
+      "quantifiers": "For the same finite simple group, the conclusion existentially chooses a finite quotient and a composition factor witness in that quotient.",
+      "scope_and_credit": "The authors define the topological branch on page ten and justify the finite quotient description in Proposition Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the trivial profinite group the antecedent is false for every finite simple type. Isomorphic representatives give interchangeable witnesses.",
+      "clause": "factor-inclusion",
+      "conclusion": "The implication asserts that every abstract factor type is topological, which is the affirmative direction of Question Twenty-Five.",
+      "definitions": "Both applications of the factor predicate share the same simple type. Their kernel conditions distinguish finite abstract from finite continuous quotients.",
+      "dependencies": "The mathematical obligation is the existence of a continuous witness with the specified type. All surrounding quotient and chain conditions are explicit in the target.",
+      "hypotheses": "The antecedent is abstract occurrence in some finite quotient. The continuous witness may be a different quotient of the same profinite group.",
+      "nonvacuity": "In a finite discrete group the antecedent holds for its actual composition factors, and every quotient map to a finite discrete group is continuous.",
+      "quantifiers": "For each profinite group the implication ranges over every finite group representing a simple isomorphism type, with simplicity imposed by the antecedent.",
+      "scope_and_credit": "Question Twenty-Five compares sets of factor types. A bound on multiplicities or a comparison of the entire finite quotient groups would be stronger.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The correspondence applies even when the original topology is already strongly complete, so the natural comparison is an isomorphism of profinite groups.",
+      "clause": "abstract-completion",
+      "conclusion": "A continuous finite quotient of the completion restricts surjectively to the original group by density. Thus the abstract predicate encodes the factor types of the completion.",
+      "definitions": "The abstract group completion is the inverse limit of all its finite quotients, and the canonical map from the abstract group has dense image.",
+      "dependencies": "Section Three begins with this finite quotient correspondence. Proposition Four transfers the correspondence to topological factor types.",
+      "hypotheses": "Every surjection onto a finite abstract quotient extends continuously via the projection from the completion associated to its finite index kernel.",
+      "nonvacuity": "For a finite discrete group the completion is the same finite group and the abstract branch contains its ordinary composition factor types.",
+      "quantifiers": "The completion of a fixed profinite group as an abstract group ranges over all finite index normal subgroups of its underlying group.",
+      "scope_and_credit": "The completion definition supports the starred formulation. The Lean clause represents its factor types by the equivalent finite abstract quotient condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence covers empty type sets and profinite groups that admit discontinuous maps to finite quotients.",
+      "clause": "starred-equivalence",
+      "conclusion": "The Lean implication supplies the other inclusion, so it is equivalent to equality of the two factor type sets in the starred formulation.",
+      "definitions": "The topological factor types of the completion are exactly the abstract factor types of the original group by the finite quotient correspondence.",
+      "dependencies": "Proposition Four and the finite quotient description of completion justify the change of formulation used by the authors.",
+      "hypotheses": "A continuous finite quotient is an abstract finite quotient of the same group. This supplies one inclusion for every profinite group.",
+      "nonvacuity": "A finite simple group gives a singleton set of types before and after completion, and exhibits both inclusions.",
+      "quantifiers": "The starred formulation asks for equality of the two sets of isomorphism types for every profinite group.",
+      "scope_and_credit": "Bar-On and Nikolov state the equivalence on page ten. Their independently posed anabelian preservation question has a narrower premise and conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6d5ae09f44b1e4e7fd8f01dc22ffcdd9b620c998fe39315e98f37f7daabc7608",
+  "repository": "lean4human/L4H-20261212-064920-EB4A-AbstractCompositionFactorsAreTopological",
+  "reviewer_operation": "site-review-f30S0EScFMdc7TNnCitHM6u0IenMJjdyurWBONTEkC4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen question and assumptions cover every profinite group, all finite simple factor types, both kinds of finite quotient and completion of the underlying abstract group. A finite subnormal prefix followed by a simple quotient is equivalent to membership in a composition series, and an open kernel is equivalent to continuity into a finite discrete group. Continuous finite quotients are abstract finite quotients, while the abstract group completion has precisely the original abstract finite quotients as its continuous finite quotients. Together these facts establish that the implication captures both formulations asked by Bar-On and Nikolay Nikolov on page ten of the first preprint.",
+  "source_digest": "75aa5fdeeacc834d836cec92bf2addb5b91a17f26db3c7018c84e5458bac49f4",
+  "target_id": "proposition"
+}
